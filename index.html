@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CurioMinds.inc — We've Moved!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #0D1B3E;
+      --navy:    #1B2F5E;
+      --red:     #D94F6B;
+      --navy-lt: #2B4A8A;
+      --purple:  #6B3FA0;
+      --white:   #FFFFFF;
+      --cream:   #F0EDE8;
+      --card:    #1A2B52;
+      --gold:    #F5C842;
+      --card-shadow: 0 4px 18px rgba(0,0,0,0.30);
+      --card-shadow-hover: 0 10px 32px rgba(0,0,0,0.50);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito Sans', sans-serif;
+      background: var(--bg);
+      color: var(--white);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--navy);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      height: 54px;
+      box-shadow: 0 2px 12px rgba(27,47,94,0.25);
+    }
+
+    nav .nav-logo {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: var(--white);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      margin-right: auto;
+      text-decoration: none;
+    }
+
+    nav .nav-logo span { color: var(--red); }
+
+    nav a {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+
+    nav a:hover { color: var(--red); }
+
+    /* ── MAIN ── */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    main::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 60% 40%, rgba(217,79,107,0.18) 0%, transparent 65%),
+                  radial-gradient(ellipse at 20% 70%, rgba(43,74,138,0.35) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* stars */
+    main::after {
+      content: '✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦';
+      position: absolute;
+      top: 1.6rem;
+      left: 0; right: 0;
+      text-align: center;
+      font-size: 0.6rem;
+      color: rgba(255,255,255,0.12);
+      letter-spacing: 0.8rem;
+      pointer-events: none;
+    }
+
+    .moved-card {
+      position: relative;
+      z-index: 1;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 3rem 2.5rem;
+      box-shadow: var(--card-shadow);
+      border: 1.5px solid rgba(255,255,255,0.08);
+      text-align: center;
+      max-width: 560px;
+      width: 100%;
+      opacity: 0;
+      transform: translateY(24px);
+      animation: fadeUp 0.55s ease 0.05s forwards;
+    }
+
+    .moved-emoji {
+      font-size: 3.5rem;
+      display: block;
+      margin-bottom: 1rem;
+      filter: drop-shadow(0 0 30px rgba(217,79,107,0.35));
+    }
+
+    .moved-card h1 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      color: var(--white);
+      letter-spacing: 0.03em;
+      line-height: 1.1;
+    }
+
+    .moved-card h1 span { color: var(--red); }
+
+    .moved-card p.tagline {
+      margin-top: 0.6rem;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .moved-card p.sub {
+      margin-top: 1.2rem;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.6;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      margin-top: 2rem;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--white);
+      background: var(--red);
+      padding: 1rem 2.5rem;
+      border-radius: 999px;
+      box-shadow: 0 4px 18px rgba(217,79,107,0.4);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 32px rgba(217,79,107,0.55);
+      background: #E5617C;
+    }
+
+    .new-url {
+      margin-top: 1.4rem;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.45);
+    }
+
+    .new-url a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .new-url a:hover { text-decoration: underline; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      text-align: center;
+      padding: 2rem;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    footer span { color: var(--red); }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      nav a:not(.nav-logo) { font-size: 0.72rem; }
+      .moved-card { padding: 2.2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="https://curiomindsinc.pages.dev/" class="nav-logo">Curio<span>Minds</span>.inc</a>
+  <a href="https://curiomindsinc.pages.dev/">New Website</a>
+</nav>
+
+<!-- MAIN -->
+<main>
+  <div class="moved-card">
+    <span class="moved-emoji">🚀</span>
+    <h1>We've <span>Moved!</span></h1>
+    <p class="tagline">Same simulations · New home</p>
+    <p class="sub">
+      CurioMinds.inc has a brand-new address. All our science simulations,
+      shop, and everything else now live at our new site. Come explore —
+      and don't forget to update your bookmarks!
+    </p>
+    <a class="cta-btn" href="https://curiomindsinc.pages.dev/">New Website</a>
+    <p class="new-url">
+      New address: <a href="https://curiomindsinc.pages.dev/">https://curiomindsinc.pages.dev/</a>
+    </p>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 <span>CurioMinds.inc</span> &nbsp;·&nbsp; Where concepts click.
+</footer>
+
+</body>
+</html>
